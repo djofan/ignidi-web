@@ -34,7 +34,7 @@ class SetupDailyTests(unittest.TestCase):
     def run_cli(self, args, **kwargs):
         self.calls.append(args)
         if args[-1] == '--help':
-            return subprocess.CompletedProcess(args, 0, '--timezone --workdir --deliver', '')
+            return subprocess.CompletedProcess(args, 0, '--timezone --workdir --deliver --skill', '')
         jobs = self.read()
         action = args[2]
         if action == 'create':
@@ -53,7 +53,8 @@ class SetupDailyTests(unittest.TestCase):
             prompt = args[args.index('--prompt')+1]
         job.update(name=args[args.index('--name')+1], prompt=prompt,
                    schedule={'kind':'cron','expr':expression}, timezone='Asia/Jakarta',
-                   workdir=str(setup.STUDIO), deliver=['telegram:42'], next_run_at='2026-11-29T02:00:00+00:00')
+                   workdir=str(setup.STUDIO), deliver=['telegram:42'], next_run_at='2026-11-29T02:00:00+00:00',
+                   skills=[args[i+1] for i,value in enumerate(args[:-1]) if value == '--skill'])
         self.save(jobs)
         return subprocess.CompletedProcess(args, 0, 'saved', '')
 
@@ -182,6 +183,28 @@ class SetupDailyTests(unittest.TestCase):
     def test_planning_window_keeps_h12_separate_from_publication_schedule(self):
         self.assertEqual(setup.planning_window(21,0), {'days_ahead':1,'intended_time':'09:00','lead_hours':12})
         self.assertEqual(setup.planning_window(9,0), {'days_ahead':0,'intended_time':'21:00','lead_hours':12})
+
+    def test_four_verified_skills_attached_to_same_daily_job(self):
+        names = ['ignidi/'+name for name in ('product-marketing','content-strategy','social','humanizer')]
+        with patch.object(setup.subprocess,'run',side_effect=self.run_cli):
+            first = self.install()
+            with patch.object(setup,'editorial_skills_status',return_value={'skills':names,'ready':True}):
+                saved = setup.install(21,0,self.state,self.hermes,'hermes','42')
+        self.assertEqual(saved['id'],first['id'])
+        self.assertEqual(saved['skills'],names)
+        self.assertEqual(len(self.read()),1)
+        self.assertEqual(saved['schedule']['expr'],'0 21 * * *')
+        self.assertIn('skill-workflow.md',saved['prompt'])
+        self.assertIn('Drafts Buffer',saved['prompt'])
+        self.assertIn('tidak boleh dimasukkan sebagai dueAt',saved['prompt'])
+        self.assertIn('"days_ahead": 1',saved['prompt'])
+
+    def test_partial_or_modified_skill_install_blocks_cron_mutation(self):
+        with patch.object(setup,'editorial_skills_status',side_effect=ValueError('Skill belum lengkap')):
+            with patch.object(setup.subprocess,'run') as call, self.assertRaises(ValueError):
+                self.install()
+        call.assert_not_called()
+        self.assertEqual(self.read(),[])
 
 
 if __name__ == '__main__':

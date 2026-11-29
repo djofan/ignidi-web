@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "category": "ignidi",
+  "reviewed_on": "2026-11-30",
+  "skills": [
+    {
+      "name": "product-marketing",
+      "repository": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/product-marketing/",
+      "url": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/product-marketing/SKILL.md",
+      "files": {
+        "SKILL.md": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
+        "references/brand-voice.md": "932f3453db2761f03050792e39800150495dab449750b40913a4314ea97e7672"
+      }
+    },
+    {
+      "name": "content-strategy",
+      "repository": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/content-strategy/",
+      "url": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/content-strategy/SKILL.md",
+      "files": {
+        "SKILL.md": "6bc1c8df711a6c9466e312dca9c99a895bd76989b7a52d0f39dca340db3bc5f5",
+        "references/content-distribution.md": "1861a1aab0627ab29c279000879a9889242da1ba85e677acdc759c66a6241778",
+        "references/headless-cms.md": "efc796ae9596d1efcb876683db2d9b7c10c83e76e1cb69e527097907d5b4fc3f"
+      }
+    },
+    {
+      "name": "social",
+      "repository": "coreyhaines31/marketingskills",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "path": "skills/social/",
+      "url": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/social/SKILL.md",
+      "files": {
+        "SKILL.md": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
+        "references/platforms.md": "bb8c2f466184518a1290edbea99eef6b7dcad8e1f8091453d4dc5a21831b66b9",
+        "references/platform-limits.md": "6ecc6b40ff82b95c48906341f7d3c58337671d4d94f624c858764f1ed5a77c3c",
+        "references/x-algorithm.md": "943b2c5a819aad53ebf62a1652adc47956d6fdf738e18cd98eeb609819a66180",
+        "references/chinese-platforms.md": "71e814cd2af184350f626b547ee852774f74e07e91a68f019ad7b6567770865c",
+        "references/post-templates.md": "9cca4680c95801daedfd8acadf9089d0083784c2567784888807569896f71d9b",
+        "references/ship-post.md": "b9c60b300bc72d2540aef367bb1588b0e955dc1423303c5265b27a3dfb75f9b6",
+        "references/carousel-frameworks.md": "e703aa530ec9f68cdf5b58e8e0d4d1a5cc3f22b9e2d3e3222f16a9763d423247",
+        "references/listening.md": "f0101e9401fec8a60177f922b35453ffbedc1c04c97c0ab196c7777e811fb2a8",
+        "references/reverse-engineering.md": "c27bef59d463b3b11331c1770f4a23e9e6bbce7d7c8db1e7f7f4f14ba206243f",
+        "references/short-form-video.md": "04b567900eaac90833f3abf370a3e1c4d650f83a0672108e07a7f01bde3a64ad"
+      }
+    },
+    {
+      "name": "humanizer",
+      "repository": "blader/humanizer",
+      "revision": "a32f24407364c74c812b43c15926d638bee1e072",
+      "path": "",
+      "url": "https://raw.githubusercontent.com/blader/humanizer/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md",
+      "files": {
+        "SKILL.md": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc"
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import sys
 from buffer_drafts import load_config as load_buffer_config, BufferError
 from content_queue import Queue
 from daily_content import DailyContent
+from content_skills import status as editorial_skills_status
 from send_review import load_config as load_telegram_config
 
 NAME = 'ignidi-daily-review'
@@ -52,11 +53,14 @@ def planning_window(hour, minute, lead_hours=12):
 
 def job_prompt(state, hermes_home, *, hour=21, minute=0, lead_hours=12):
     # Prompt is passed as a single subprocess argument, never interpolated into a shell.
-    settings = json.dumps({'studio':str(STUDIO), 'state':str(state),
+    skills = editorial_skills_status(state, hermes_home)['skills']
+    settings = json.dumps({'studio':str(STUDIO), 'state':str(state), 'editorial_skills':skills,
+                           'hermes_home':str(hermes_home),
                            'env_file':str(hermes_home/'.env'),
                            **planning_window(hour, minute, lead_hours)}, ensure_ascii=False)
     return (f'{MARKER}\nKonfigurasi path lokal: {settings}\n'
             'Kerjakan produksi harian dengan membaca daily-review-prompt.md di studio tersebut. '
+            'Baca skill-workflow.md dan konteks brand; gunakan empat skill editorial bila editorial_skills terisi. '
             'Gunakan --state, --env-file, --days-ahead dan --intended-time dari konfigurasi pada setiap command daily_content.py '
             '(opsi global sebelum subcommand). Jangan mencetak isi file credential. '
             'Buat satu gambar+caption Instagram dan satu tulisan Threads, kirim untuk review Telegram. '
@@ -73,6 +77,8 @@ def cli_args(binary, job, hour, minute, state, hermes_home, chat_id, lead_hours=
     prompt = job_prompt(state, hermes_home, hour=hour, minute=minute, lead_hours=lead_hours)
     common = ['--name', NAME, '--timezone', 'Asia/Jakarta',
               '--workdir', str(STUDIO), '--deliver', 'telegram:'+str(chat_id)]
+    for skill in editorial_skills_status(state, hermes_home)['skills']:
+        common += ['--skill',skill]
     if job:
         return [binary, 'cron', 'edit', str(job['id']), '--schedule', expression, '--prompt', prompt, *common]
     return [binary, 'cron', 'create', expression, prompt, *common]
@@ -97,8 +103,10 @@ def install(hour, minute, state, hermes_home, binary, chat_id, lead_hours=12):
     with install_lock(state):
         job = managed_job(read_jobs(hermes_home))
         action = 'edit' if job else 'create'
+        configured_skills = editorial_skills_status(state, hermes_home)['skills']
         help_result = subprocess.run([binary, 'cron', action, '--help'], capture_output=True, text=True, timeout=30)
-        if help_result.returncode or any(flag not in help_result.stdout for flag in ('--timezone','--workdir','--deliver')):
+        flags = ('--timezone','--workdir','--deliver') + (('--skill',) if configured_skills else ())
+        if help_result.returncode or any(flag not in help_result.stdout for flag in flags):
             raise ValueError('CLI Hermes ini belum mendukung opsi jadwal yang diperlukan. Periksa hermes --version dan cron --help; jadwal belum diubah.')
         result = subprocess.run(cli_args(binary, job, hour, minute, state, hermes_home, chat_id, lead_hours),
                                 capture_output=True, text=True, timeout=60)
@@ -107,6 +115,7 @@ def install(hour, minute, state, hermes_home, binary, chat_id, lead_hours=12):
             raise ValueError('CLI Hermes gagal menyimpan job. Periksa hermes cron list/status; jangan membuat jadwal kedua secara manual.')
         saved = managed_job(read_jobs(hermes_home))
         expected = job_prompt(state, hermes_home, hour=hour, minute=minute, lead_hours=lead_hours)
+        expected_skills = editorial_skills_status(state, hermes_home)['skills']
         schedule = saved.get('schedule') if saved else None
         # Hermes parse_schedule stores cron expressions in `expr`, not `value`.
         schedule = schedule.get('expr') if isinstance(schedule, dict) and schedule.get('kind') == 'cron' else None
@@ -118,6 +127,7 @@ def install(hour, minute, state, hermes_home, binary, chat_id, lead_hours=12):
                   'schedule':schedule == f'{minute} {hour} * * *',
                   'workdir':bool(saved) and saved.get('workdir') == str(STUDIO),
                   'delivery':delivery == ['telegram:'+str(chat_id)],
+                  'skills':(saved.get('skills') or []) == expected_skills if saved else False,
                   'next_run_at':bool(saved) and (not saved.get('enabled', True) or bool(saved.get('next_run_at')))}
         failed = [field for field, valid in checks.items() if not valid]
         if failed:
@@ -178,6 +188,7 @@ def main():
                       'timezone':saved['timezone'], 'enabled':saved.get('enabled', True),
                       'next_run_at':saved.get('next_run_at'), 'mode':'review_then_buffer_drafts',
                       'editorial_plan':planning_window(hour, minute, args.lead_hours),
+                      'editorial_skills':saved.get('skills') or [],
                       'published':False}, ensure_ascii=False, indent=2))
     print('Job disimpan. Jalankan hermes cron list dan status untuk memeriksa waktu berikutnya.')
     print('Tes sekarang: hermes cron run '+saved['id'])

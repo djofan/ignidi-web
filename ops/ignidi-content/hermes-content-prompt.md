@@ -12,6 +12,8 @@ Tujuan: membuat konten orisinal bahasa Indonesia untuk akun Instagram dan Thread
 
 ## Brand
 
+Untuk draf/revisi, ikuti skill-workflow.md jika pemasangan empat skill sudah ready. Konteks yang sudah disediakan ada pada brand-context/product-marketing.md dan brand-context/brand.md. Gunakan itu, bukan wawancara berulang atau asumsi bisnis dari contoh skill. Penggunaan skill tidak mengubah batas review, akun, renderer, jadwal produksi atau publikasi manual.
+
 Ignidi Labs: Web Building, Otomasi, Manajemen Sosial Media. Suara hangat, lugas, konkret, tanpa klaim berlebihan. Audiens: UMKM, lembaga, dan tim kecil Indonesia.
 Warna: #101110, #ff672c, #f3f3e9; garis sirkuit, grid halus, tipografi tegas. Gunakan logo asli melalui IGNIDI_LOGO_PATH. Jangan menggambar ulang atau mengubah logo.
 
