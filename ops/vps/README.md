@@ -24,6 +24,14 @@ prepare-domain.sh menambahkan satu virtual host HTTP untuk ignidi.com/www ke ups
 
 Harapan hasil: layanan website active, pemeriksaan virtual host menampilkan judul Ignidi Labs, dan commit/release yang aktif tercetak. Penerapan di VPS baru terverifikasi setelah keluaran proses tersebut atau pemeriksaan situs nyata tersedia.
 
+update-web.sh mencetak setiap tahap dan pesan DEPLOY BERHASIL setelah aktivasi dan pemeriksaan HTTP selesai. Jika ada perintah yang gagal, ia menampilkan tahap/baris/kode kegagalan. Perubahan lokal pada file tracked ditampilkan dengan git status dan tidak ditimpa. Saat troubleshooting, simpan keluaran seluruh proses agar error build tidak tertukar dengan hasil curl dari aplikasi lama:
+
+```bash
+bash -o pipefail -c 'bash ops/vps/update-web.sh 2>&1 | tee /home/ubuntu/ignidi-web-deploy.log'
+```
+
+Jika proses gagal, kirim bagian akhir log yang memuat pesan error. Commit checkout yang terbaru belum membuktikan build itu sedang berjalan; service yang berhasil dialihkan akan menggunakan .deploy/current/server.js dan WorkingDirectory .deploy/current.
+
 ## 2. Arahkan DNS domain ke VPS
 
 Hasil pemeriksaan DNS pada 8 Desember 2026 sebelum perubahan:

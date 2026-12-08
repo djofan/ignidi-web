@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 # Build a separate release before restarting only the Ignidi website service.
-set -euo pipefail
+set -Eeuo pipefail
+deploy_stage='Memeriksa checkout'
+deploy_step() {
+  deploy_stage="$1"
+  printf '\n[Ignidi] %s\n' "$deploy_stage"
+}
+deploy_failed() {
+  printf '\nDeploy gagal: %s (baris %s, kode %s).\n' "$deploy_stage" "$1" "$2" >&2
+  echo 'Salin pesan error di atas beserta baris ini untuk diperiksa.' >&2
+  exit "$2"
+}
+trap 'deploy_failed "$LINENO" "$?"' ERR
+deploy_step 'Memeriksa checkout'
 if [ "$(id -un)" != ubuntu ]; then
   echo 'Jalankan dari sesi VPS user ubuntu, bukan ignidi-hermes/Rama/root.' >&2
   exit 1
@@ -15,9 +27,14 @@ if [ "$(git branch --show-current)" != main ]; then
   echo 'Pembaruan hanya dari branch main; branch sekarang tidak diubah otomatis.' >&2
   exit 1
 fi
-git diff --quiet
-git diff --cached --quiet
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo 'Deploy dihentikan: ada perubahan lokal pada file tracked. Tidak ditimpa otomatis.' >&2
+  git status --short
+  exit 1
+fi
+deploy_step 'Mengambil commit terbaru dari GitHub'
 git pull --ff-only origin main
+deploy_step 'Memeriksa layanan website dan menyiapkan build'
 service=ignidi-labs.service
 if [ "$(systemctl show "$service" -p User --value)" != ubuntu ]; then
   echo 'User layanan website bukan ubuntu atau layanan belum ada. Periksa konfigurasi dulu.' >&2
@@ -47,6 +64,7 @@ cleanup_build() {
 trap cleanup_build EXIT
 git archive HEAD | tar -x -C "$build_dir"
 # Limit this temporary build; do not edit limits or services belonging to other users.
+deploy_step 'Memasang dependency dan membangun release terpisah'
 sudo systemd-run --unit="ignidi-web-build-$stamp" --wait --collect --pipe \
   --uid=ubuntu --gid=ubuntu --working-directory="$build_dir" \
   --property=MemoryHigh=1536M --property=MemoryMax=2G --property=CPUQuota=150% \
@@ -54,6 +72,7 @@ sudo systemd-run --unit="ignidi-web-build-$stamp" --wait --collect --pipe \
   --setenv=HOME=/home/ubuntu \
   --setenv=NEXT_TELEMETRY_DISABLED=1 --setenv=NODE_OPTIONS=--max-old-space-size=1536 \
   /bin/bash -c 'set -e; npm ci --no-audit --no-fund; npm run build'
+deploy_step 'Menyiapkan paket standalone'
 test -f "$build_dir/.next/standalone/server.js"
 mkdir "$release_dir"
 cp -a "$build_dir/.next/standalone/." "$release_dir/"
@@ -105,6 +124,7 @@ rollback() {
   sudo systemctl daemon-reload
   sudo systemctl restart "$service"
 }
+deploy_step 'Mengaktifkan release baru pada ignidi-labs.service'
 sudo mkdir -p "$dropin_dir"
 ln -s "$release_dir" "$deploy_dir/current-$stamp"
 if ! sudo install -m 644 "$build_dir/release.conf" "$dropin"; then
@@ -116,6 +136,7 @@ if ! mv -Tf "$deploy_dir/current-$stamp" "$current" \
   rollback
   exit 1
 fi
+deploy_step 'Memeriksa HTTP dan canonical domain utama'
 healthy=0
 for attempt in $(seq 1 25); do
   if curl --fail --silent --show-error --max-time 4 http://127.0.0.1:3000/ \
@@ -133,4 +154,4 @@ fi
 curl --fail --silent --show-error --max-time 8 http://127.0.0.1:3000/robots.txt
 printf '\nWebsite aktif pada commit %s\nRelease: %s\n' "$commit" "$release_dir"
 systemctl --no-pager --full --lines=4 status "$service"
-echo 'Website diperbarui. Domain/HTTPS belum otomatis diubah; lanjutkan prepare-domain.sh.'
+echo 'DEPLOY BERHASIL: build website baru aktif. Panduan domain: ops/vps/README.md.'
