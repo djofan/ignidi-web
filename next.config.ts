@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
+// npm runs from the project directory, including isolated VPS build snapshots.
+// Pin this root so parent lockfiles cannot nest standalone/server.js elsewhere.
+const projectRoot = process.cwd();
+
 const nextConfig: NextConfig = {
   output: 'standalone',
+  outputFileTracingRoot: projectRoot,
+  turbopack: { root: projectRoot },
   async redirects() {
     return [
       {

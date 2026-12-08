@@ -73,7 +73,11 @@ sudo systemd-run --unit="ignidi-web-build-$stamp" --wait --collect --pipe \
   --setenv=NEXT_TELEMETRY_DISABLED=1 --setenv=NODE_OPTIONS=--max-old-space-size=1536 \
   /bin/bash -c 'set -e; npm ci --no-audit --no-fund; npm run build'
 deploy_step 'Menyiapkan paket standalone'
-test -f "$build_dir/.next/standalone/server.js"
+if [ ! -f "$build_dir/.next/standalone/server.js" ]; then
+  echo 'Deploy dihentikan: .next/standalone/server.js tidak ditemukan pada root paket.' >&2
+  echo 'Periksa outputFileTracingRoot dan turbopack.root pada konfigurasi build.' >&2
+  exit 1
+fi
 mkdir "$release_dir"
 cp -a "$build_dir/.next/standalone/." "$release_dir/"
 cp -a "$build_dir/public" "$release_dir/public"
