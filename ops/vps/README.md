@@ -67,6 +67,31 @@ Certbot dijalankan interaktif agar pemilik mengisi email dan meninjau persetujua
 
 Pemeriksaan akhir: HTTPS dua nama valid, homepage memuat judul/layanan Ignidi, logo dan aset _next/static termuat, canonical mengarah ke https://ignidi.com, robots.txt merujuk sitemap.xml pada domain itu, dan sitemap hanya berisi halaman yang boleh diindeks. Showcase konsep lama tetap berlabel demo dan noindex. Tidak menyimpulkan sertifikat berhasil sebelum Certbot dan permintaan HTTPS benar-benar sukses.
 
+## 4. Jadikan ignidi.com domain utama setelah HTTPS aktif
+
+Redirect permanen dari www ke https://ignidi.com diatur pada next.config.ts berdasarkan Host, dengan status 308. Path dan query diteruskan ke domain utama. Halaman pada ignidi.com sendiri tidak diarahkan ulang. Metadata homepage (canonical, og:url, gambar Open Graph/Twitter), robots.txt dan sitemap.xml menggunakan domain utama tanpa www.
+
+Sebagai ubuntu, tarik dan deploy aplikasi agar pengaturan ini benar-benar aktif:
+
+```bash
+cd /home/ubuntu/ignidi-web
+git pull --ff-only origin main && bash ops/vps/update-web.sh
+```
+
+Script ini hanya memperbarui layanan aplikasi; tidak menjalankan ulang prepare-domain.sh atau Certbot. Virtual host HTTPS dan renewal Certbot yang sudah terpasang tetap digunakan. Nginx harus meneruskan Host asli seperti pada template domain. Dengan redirect HTTP dari Certbot, alurnya HTTP www -> HTTPS www (301), lalu HTTPS ignidi.com (308). Permintaan HTTPS www langsung menuju HTTPS ignidi.com dalam satu redirect. Tidak diperlukan perubahan DNS; www tetap CNAME ke ignidi.com agar handshake TLS dan redirect dapat dilayani.
+
+Verifikasi sesudah deploy:
+
+```bash
+curl -I 'https://www.ignidi.com/?utm_source=domain-check'
+curl -I 'https://www.ignidi.com/showcase/klinik-sehat-keluarga?ref=domain-check'
+curl -I https://ignidi.com/
+curl -s https://ignidi.com/robots.txt
+curl -s https://ignidi.com/sitemap.xml
+```
+
+Harapan: www menghasilkan 308 dengan Location https://ignidi.com pada path/query yang sama, domain utama 200, robots/sitemap 200 dan hanya merujuk domain utama. Pastikan HTML publik juga memuat canonical/og:url https://ignidi.com serta URL gambar https://ignidi.com/ignidi-labs.jpeg. Jika checkout sudah terbaru tetapi canonical dan endpoint metadata belum muncul pada website, periksa hasil update-web.sh dan ExecStart/WorkingDirectory layanan yang sebenarnya; git pull saja tidak mengganti build yang sedang berjalan.
+
 Rujukan resmi yang diperiksa:
 - https://www.hostinger.com/support/4468886-how-to-manage-a-records-at-hostinger/
 - https://www.hostinger.com/support/1583249-how-to-manage-dns-records-at-hostinger/

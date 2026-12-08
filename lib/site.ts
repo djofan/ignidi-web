@@ -8,3 +8,10 @@ export const socialMetadata = {
   type: 'website' as const,
   images: [{ url: '/ignidi-labs.jpeg', alt: 'Ignidi Labs' }],
 };
+
+export const twitterMetadata = {
+  card: 'summary_large_image' as const,
+  title: socialMetadata.title,
+  description: socialMetadata.description,
+  images: socialMetadata.images,
+};

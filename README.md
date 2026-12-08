@@ -2,7 +2,7 @@
 
 Studio digital dengan tiga layanan: Web Building, Otomasi, dan Manajemen Sosial Media.
 
-Domain utama: https://ignidi.com. Metadata, canonical homepage, Open Graph, robots.txt dan sitemap memakai domain ini. Panduan pembaruan VPS, konfigurasi Nginx serta aktivasi DNS/HTTPS berada pada [ops/vps/README.md](ops/vps/README.md). Kesiapan source bukan bukti domain/sertifikat sudah aktif; deployment dan DNS perlu diverifikasi terpisah.
+Domain utama: https://ignidi.com. Host www diarahkan permanen ke domain utama dengan path/query yang sama. Metadata, canonical homepage, Open Graph/Twitter, robots.txt dan sitemap memakai domain ini. Panduan pembaruan VPS, konfigurasi Nginx serta aktivasi DNS/HTTPS berada pada [ops/vps/README.md](ops/vps/README.md). Kesiapan source bukan bukti domain/sertifikat sudah aktif; deployment dan DNS perlu diverifikasi terpisah.
 
 ## Menjalankan
 
