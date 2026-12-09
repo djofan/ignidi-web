@@ -19,7 +19,7 @@ export function CaseStudies() {
           </article>
         )) : (
           <article className="study-card study-template">
-            <span className="example-badge">Contoh format</span><h3>{caseStudies[0].title}</h3>
+            <span className="example-badge">Contoh format</span><h3>{caseStudies[0]?.title ?? 'Ekosistem Insan Peduli / LAZSIP'}</h3>
             <p className="study-context">Contoh penyusunan studi kasus dari tautan ERP, Academy, Lazsip, dan Sarsip di portofolio. Detail pekerjaan dan hasil belum dipublikasikan.</p>
             <ol className="study-steps">
               <li><h4>Masalah</h4><p>Kondisi awal dan hambatan yang perlu dikonfirmasi.</p></li>

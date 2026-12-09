@@ -73,3 +73,23 @@ Kode mesin aturan ditulis untuk Ignidi, berdasarkan konsep dokumentasi. Tidak me
 ## Background Ignidi
 
 `components/living-background.tsx` menambahkan backdrop fixed dengan pola grid, enam jalur sirkuit, arus cahaya, dua glow oranye, dan dua puluh percikan kecil berbasis SVG/GSAP. Section utama memakai warna semi-transparan; kartu dan form tetap memiliki latar solid. Tombol Gerak latar dapat menjeda/melanjutkan timeline tanpa mengulang posisi. Timeline dijeda saat dokumen tersembunyi dan dimatikan untuk prefers-reduced-motion. Pada ponsel, jumlah percikan yang terlihat dikurangi. Semua dekorasi memakai aria-hidden dan pointer-events none.
+
+## Homepage: positioning AI dan data yang belum dipublikasikan
+
+Hero dan metadata menjelaskan bantuan AI, dengan keputusan dan tinjauan akhir oleh tim Ignidi. Homepage tetap memakai satu h1/tagline asli, seluruh section lama, serta seluruh tautan portofolio website/sosial yang sudah ada. Demo bisnis kecil hanya melakukan simulasi browser dengan input contoh; tidak memakai API, penyimpanan, Google Sheets, atau publikasi nyata. Kalender kontennya memakai template lokal, bukan panggilan model AI.
+
+Studi kasus dan paket dirender sebagai Server Components melalui app/page.tsx, lalu dipasang pada slot di LabsHome. Draf dan harga placeholder tidak dikirim sebagai data ke komponen client. Untuk menampilkan kasus nyata, isi array di lib/case-studies.ts, dapatkan persetujuan pemilik, set approved: true, lalu aktifkan SHOW_CASE_STUDY. Pemeriksaan kelengkapan tetap menolak string kosong atau placeholder meskipun flag sudah aktif. Sementara itu pengunjung melihat kartu berlabel “Contoh format”, tanpa klaim hasil.
+
+Harga paket di lib/service-packages.ts belum diisi. Selama nilai kosong atau masih berupa placeholder, tampilan publik menggunakan “Hubungi untuk estimasi”. Jumlah pekerjaan, durasi, dan frekuensi layanan belum dijanjikan; semuanya mengikuti lingkup yang disepakati.
+
+### TODO data pemilik (seluruh placeholder homepage)
+
+- [ ] Studi kasus — `[ISI: masalah awal dan alur kerja yang telah dikonfirmasi]`.
+- [ ] Studi kasus — `[ISI: lingkup pekerjaan Ignidi yang telah dikonfirmasi]`.
+- [ ] Studi kasus — `[ISI: sebelum -> sesudah, misal waktu rekap laporan]`; isi kondisi awal/akhir dengan satuan yang sama.
+- [ ] Studi kasus — `[ISI: sumber pengukuran, periode, dan izin publikasi]`.
+- [ ] Starter — `[ISI: mulai dari Rp... untuk Starter]`.
+- [ ] Growth — `[ISI: mulai dari Rp... untuk Growth]`.
+- [ ] Retainer — `[ISI: mulai dari Rp... per bulan untuk Retainer]`.
+
+Setelah data studi kasus lengkap, tinjau kembali persetujuan publikasi sebelum mengaktifkan flag. Tidak ada placeholder angka hasil, testimoni, nama klien baru, atau statistik yang ditampilkan kepada pengunjung.

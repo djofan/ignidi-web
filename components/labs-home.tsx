@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import {BrandLogo} from '@/components/brand-logo';
 import {LivingBackground} from '@/components/living-background';
-import {useState, type ReactNode} from 'react';
+import {useState,useRef, type ReactNode} from 'react';
 import {useIgnidiMotion} from '@/components/use-ignidi-motion';
 import {Flame,Globe,Workflow,Camera as Instagram,MessageCircle,Phone,Plus,Menu,X} from 'lucide-react';
 import {websiteShowcases} from '@/lib/website-showcases';
@@ -11,15 +11,24 @@ import {SmallBusinessShowcase} from '@/components/small-business-showcase';
 import {AutomationExamples} from '@/components/automation-examples';
 import {automationCases} from '@/lib/automation-cases';
 import {SocialServices, SocialAccountCards} from '@/components/social-services';
-const ig='https://www.instagram.com/ignidi.labs/';
-const whatsapp='https://wa.me/6282113401340';
-const phone='tel:+6282113401340';
+import {instagramUrl as ig,whatsappUrl as whatsapp,phoneUrl as phone} from '@/lib/contact';
 const services=[{icon:Globe,name:'Web Building',word:'Bangun.',text:'Rumah digital yang memperkenalkan bisnismu dengan tepat. Rapi, responsif, dan mudah dijelajahi.',tags:['Landing page','Company profile','Katalog produk']},{icon:Workflow,name:'Otomasi',word:'Hubungkan.',text:'Bereskan pekerjaan berulang. Sambungkan formulir, pencatatan, dan notifikasi dalam satu alur kerja.',tags:['Alur operasional','Integrasi tools','Rekap otomatis']},{icon:Instagram,name:'Manajemen Sosial Media',word:'Hidupkan.',text:'Bikin brand kamu hadir dengan konsisten. Dari arah konten sampai visual dan kalender publikasi.',tags:['Strategi konten','Desain feed','Content planning']}];
 export function LabsHome({caseStudies,packages}:{caseStudies:ReactNode;packages:ReactNode}){
  const[menu,setMenu]=useState(false),[filter,setFilter]=useState('Semua'),[post,setPost]=useState(0);
  const motionRoot=useIgnidiMotion(filter);
+ const menuButton=useRef<HTMLButtonElement>(null);
  const posts=['Kenalan dengan rasa yang bikin pulang.','Di balik sepiring nasi, ada cerita.','Makan siang kamu, sudah direncanakan?'];
- return <div ref={motionRoot} className="labs-site"><LivingBackground /><div className="scroll-progress" aria-hidden="true"/><a className="skip-link" href="#utama">Lompat ke konten</a><header className="labs-header"><div className="shell header-inner"><a className="brand" href="#"><BrandLogo/><span>ignidi<small>labs</small><i>.</i></span></a><nav className={menu?'nav is-open':'nav'} aria-label="Navigasi utama">{[['Layanan','layanan'],['Portofolio','portofolio'],['Cara kerja','proses']].map(([t,id])=><a href={'#'+id} key={id} onClick={()=>setMenu(false)}>{t}</a>)}</nav><a className="button small header-cta" href="#kontak">Mulai obrolan <Plus size={16}/></a><button className="menu-toggle" aria-label={menu?'Tutup menu':'Buka menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+ return <div ref={motionRoot} className="labs-site"><LivingBackground /><div className="scroll-progress" aria-hidden="true"/><a className="skip-link" href="#utama">Lompat ke konten</a><header className="labs-header" onKeyDown={event=>{if(event.key==='Escape'&&menu){setMenu(false);menuButton.current?.focus();}}}>
+ <div className="shell header-inner">
+  <a className="brand" href="#"><BrandLogo/><span>ignidi<small>labs</small><i>.</i></span></a>
+  <button ref={menuButton} type="button" className="menu-toggle" aria-label={menu?'Tutup menu':'Buka menu'} aria-controls="primary-navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X aria-hidden="true"/>:<Menu aria-hidden="true"/>}</button>
+  <nav id="primary-navigation" className={menu?'nav is-open':'nav'} aria-label="Navigasi utama">
+   {[['Layanan','layanan'],['Portofolio','portofolio'],['Studi kasus','studi-kasus'],['Cara kerja','proses'],['Paket','paket']].map(([title,id])=><a href={'#'+id} key={id} onClick={()=>setMenu(false)}>{title}</a>)}
+   <a className="nav-contact" href="#kontak" onClick={()=>setMenu(false)}>Mulai obrolan</a>
+  </nav>
+  <a className="button small header-cta" href="#kontak">Mulai obrolan <Plus size={16} aria-hidden="true"/></a>
+ </div>
+ </header>
  <main id="utama"><section className="hero-labs"><div className="hero-atmosphere" aria-hidden="true"><span className="hero-ember hero-ember-one"/><span className="hero-ember hero-ember-two"/><span className="hero-orbit"/></div><div className="shell hero-grid"><div><p className="eyebrow">INDEPENDENT DIGITAL STUDIO · BEKASI, ID</p><h1 aria-label="Nyalakan ide. Gerakkan bisnismu."><span className="hero-line" aria-hidden="true"><span className="hero-word">Nyalakan ide.</span></span><span className="hero-line" aria-hidden="true"><span className="hero-word">Gerakkan</span></span><span className="hero-line" aria-hidden="true"><em className="hero-word">bisnismu.</em></span></h1><p className="lead">Website yang bekerja. Proses yang lebih ringan. Konten yang punya cerita. Kami merangkainya jadi langkah berikutnya untuk bisnis kamu.</p><p className="hero-ai-note">Website, alur kerja, dan konten bisnis, dikerjakan lebih cepat dengan bantuan AI sesuai kebutuhan.</p><div className="actions"><a className="button" href="#kontak">Ceritakan idemu <Plus size={18}/></a><a className="text-link" href="#portofolio">Jelajahi portofolio</a></div><div className="hero-foot"><span>Berangkat dari ide.<br/><strong>Dibangun untuk bertumbuh.</strong></span><span className="mono">WEB / AUTO / SOCIAL</span></div></div><div className="lab-art brand-art"><div className="brand-motion-frame"><Image className="brand-poster" src="/ignidi-labs.jpeg" alt="Logo resmi Ignidi Labs dengan simbol putih dan latar kode berwarna oranye" width={1600} height={1600} sizes="(max-width: 760px) 100vw, 50vw" preload /></div></div></div></section>
  <div className="statement-bar"><div className="shell"><span className="mono">SMALL STUDIO. BIG SPARK.</span><p>Bangun kehadirannya. Ringankan kerjanya. Hidupkan ceritanya.</p><Flame size={22}/></div></div>
  <section id="layanan" className="section shell"><div className="section-heading"><div><p className="eyebrow">APA YANG KAMI KERJAKAN</p><h2>Tiga cara.<br/><em>Satu arah: maju.</em></h2></div><p>Mulai dari satu layanan, atau rangkai ketiganya jadi ekosistem digital yang nyambung dengan kebutuhan bisnismu.</p></div><div className="service-grid">{services.map(s=><article className="service" key={s.name}><s.icon size={28} strokeWidth={1.5}/><p className="mono service-name">{s.name}</p><h3>{s.word}</h3><p>{s.text}</p><ul>{s.tags.map(t=><li key={t}><Plus size={14}/>{t}</li>)}</ul><a className="text-link" href="#kontak">Bahas kebutuhanmu</a></article>)}</div><p className="ai-workflow-note"><strong>AI membantu proses. Tim Ignidi memegang arah.</strong> AI membantu eksplorasi ide, penyusunan draf, dan pekerjaan berulang sesuai kebutuhan. Keputusan, selera, dan pemeriksaan kualitas akhir tetap dipegang tim Ignidi.</p><Capabilities /></section>

@@ -31,7 +31,7 @@ export function useIgnidiMotion(filter: string) {
         gsap.to('.scroll-progress', {
           scaleX: 1, ease: 'none', scrollTrigger: { trigger: scope, start: 'top top', end: 'bottom bottom', scrub: .25, invalidateOnRefresh: true },
         });
-        gsap.utils.toArray<HTMLElement>('.section-heading, .service, .capabilities, .social-deliverables article, .social-workflow-heading, .social-workflow li, .process-grid > div, .faq-section > h2, .faq-section details, .contact-section h2, .contact-bottom, .labs-footer', scope).forEach((element, index) => {
+        gsap.utils.toArray<HTMLElement>('.section-heading, .study-card, .small-business-flow li, .small-business-layout > *, .package-card, .service, .capabilities, .social-deliverables article, .social-workflow-heading, .social-workflow li, .process-grid > div, .faq-section > h2, .faq-section details, .contact-section h2, .contact-bottom, .labs-footer', scope).forEach((element, index) => {
           // Already-passed content stays in place when opening an anchor directly.
           if (element.getBoundingClientRect().bottom <= 0) return;
           gsap.from(element, {
