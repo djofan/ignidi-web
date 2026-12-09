@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { caseStudies, publishableCaseStudies } from '../lib/case-studies.ts';
 import { simulateSmallBusiness, initialSmallBusinessInput } from '../lib/small-business-demo.ts';
+import { publicPackagePrice, servicePackages } from '../lib/service-packages.ts';
 
 test('case-study drafts stay private even when the publication flag is enabled', () => {
   assert.deepEqual(publishableCaseStudies(), []);
@@ -30,4 +31,9 @@ test('simulation rejects invalid menus, empty labels, and fractional or out-of-r
   assert.equal(simulateSmallBusiness({ ...initialSmallBusinessInput, label: ' ' }).ok, false);
   assert.equal(simulateSmallBusiness({ ...initialSmallBusinessInput, label: 'a'.repeat(61) }).ok, false);
   assert.equal(simulateSmallBusiness({ ...initialSmallBusinessInput, quantity: '50' }).ok, true);
+});
+test('unfilled package prices are never displayed as raw placeholders', () => {
+  for (const plan of servicePackages) assert.equal(publicPackagePrice(plan.price), 'Hubungi untuk estimasi');
+  assert.equal(publicPackagePrice(' '), 'Hubungi untuk estimasi');
+  assert.equal(publicPackagePrice('Teks [ISI: harga]'), 'Hubungi untuk estimasi');
 });

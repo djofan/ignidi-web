@@ -1042,6 +1042,20 @@ h2{font-size:38px;
 .small-business-output li span { color: var(--color-slate); }
 .small-business-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
 .small-business-cta p { color: var(--color-slate); font-size: 14px; line-height: 1.8; }
+.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.package-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--color-line); border-radius: 10px; background: linear-gradient(135deg, #ff672c09, transparent 65%), #191a17; }
+.package-card > .mono { color: #ffc89e; font-size: 10px; line-height: 1.9; }
+.package-card h3 { font-size: 30px; letter-spacing: -.9px; margin: 18px 0; }
+.package-audience { font-size: 14px; line-height: 1.9; color: var(--color-slate); }
+.package-card ul { display: grid; gap: 16px; list-style: none; padding: 24px 0; margin: 0; }
+.package-card li { display: flex; align-items: start; gap: 10px; font-size: 13px; line-height: 1.8; }
+.package-card li svg { flex-shrink: 0; margin-top: 4px; color: var(--color-ember); }
+.package-bottom { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--color-line); }
+.package-price { font-family: var(--font-display); font-size: 21px; line-height: 1.4; margin-bottom: 20px; }
+.package-bottom .button { width: 100%; gap: 10px; line-height: 1.5; }
+.package-scope-note { color: var(--color-slate); font-size: 13px; line-height: 1.9; margin-top: 24px; max-width: 850px; }
+@media (max-width: 1000px) { .package-card { padding: 23px; } .package-grid { gap: 14px; } }
+@media (max-width: 760px) { .package-grid { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 760px) { .small-business-layout { grid-template-columns: 1fr; } .small-business-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .small-business-landing, .small-business-demo { padding: 23px; } .small-business-landing h3 { font-size: 32px; } .small-business-flow h3 { font-size: 18px; } }
 @media (max-width: 760px) { .study-card { padding: 23px; } .study-steps { grid-template-columns: 1fr; gap: 18px; } .study-card h3 { font-size: 25px; } }
 @media (max-width: 760px) {
