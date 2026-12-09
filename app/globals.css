@@ -1006,6 +1006,43 @@ h2{font-size:38px;
 .study-steps p, .study-evidence { font-size: 13px; line-height: 1.9; color: var(--color-slate); }
 .study-evidence { margin: 24px 0; max-width: 800px; }
 .study-card > .text-link { display: inline-flex; align-items: center; gap: 12px; }
+.small-business-section { border-block: 1px solid var(--color-line); background: #191a17b8; }
+.small-business-flow { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.small-business-flow li { position: relative; padding: 20px 24px 20px 0; border-top: 1px solid #505144; }
+.small-business-flow .mono { color: var(--color-ember); font-size: 11px; }
+.small-business-flow h3 { font-size: 20px; margin: 12px 0; }
+.small-business-flow p { font-size: 13px; color: var(--color-slate); line-height: 1.8; }
+.small-business-flow svg { position: absolute; top: 20px; right: 0; color: var(--color-ember); }
+.small-business-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
+.small-business-landing, .small-business-demo { min-width: 0; padding: 30px; border: 1px solid #4b4437; border-radius: 10px; background: #1c1d18; }
+.small-business-landing { background: radial-gradient(ellipse at top right, #ff672c24, transparent 70%), #242019; }
+.small-business-landing > .mono { font-size: 10px; line-height: 1.8; margin-top: 30px; color: #c7b9a9; }
+.small-business-landing h3 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin-top: 18px; }
+.small-business-landing > p:not(.mono) { color: #c7b9a9; font-size: 14px; line-height: 1.9; margin-top: 22px; }
+.small-business-menu { display: grid; gap: 12px; margin-top: 28px; }
+.small-business-menu span { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-block-start: 1px solid #554330; font-size: 14px; }
+.small-business-menu svg { color: var(--color-ember); flex-shrink: 0; }
+.small-business-demo > h3 { margin-top: 20px; font-size: 28px; letter-spacing: -.7px; }
+.small-business-note { margin-top: 12px; color: var(--color-slate); font-size: 12px; line-height: 1.8; }
+.small-business-form { display: grid; gap: 18px; margin-top: 24px; }
+.small-business-form label { display: block; font-size: 13px; margin-bottom: 9px; }
+.small-business-form input, .small-business-form select { display: block; width: 100%; min-width: 0; border: 1px solid #656b54; border-radius: 5px; padding: 12px; background: #141611; color: var(--color-paper); font: inherit; font-size: 16px; }
+.small-business-form input:focus-visible, .small-business-form select:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
+.small-business-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.small-business-status { margin-top: 24px; padding: 16px; border-left: 2px solid var(--color-ember); background: #11140f; color: #c8cbbb; font-size: 13px; line-height: 1.8; }
+.small-business-output { margin-top: 24px; }
+.small-business-output table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.small-business-output caption { text-align: left; font-size: 13px; margin-bottom: 12px; color: #ffc89e; }
+.small-business-output th, .small-business-output td { padding: 12px 9px; text-align: left; border: 1px solid #4d5142; vertical-align: top; overflow-wrap: anywhere; }
+.small-business-output th { font-weight: 500; background: #292c22; }
+.small-business-output h4 { font-family: var(--font-display); font-size: 18px; font-weight: 500; margin: 26px 0 16px; }
+.small-business-output ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.small-business-output li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; font-size: 13px; line-height: 1.8; }
+.small-business-output strong { color: #ffc89e; font-weight: 500; }
+.small-business-output li span { color: var(--color-slate); }
+.small-business-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
+.small-business-cta p { color: var(--color-slate); font-size: 14px; line-height: 1.8; }
+@media (max-width: 760px) { .small-business-layout { grid-template-columns: 1fr; } .small-business-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .small-business-landing, .small-business-demo { padding: 23px; } .small-business-landing h3 { font-size: 32px; } .small-business-flow h3 { font-size: 18px; } }
 @media (max-width: 760px) { .study-card { padding: 23px; } .study-steps { grid-template-columns: 1fr; gap: 18px; } .study-card h3 { font-size: 25px; } }
 @media (max-width: 760px) {
  .background-grid { background-size: 48px 48px; opacity: .55; }
