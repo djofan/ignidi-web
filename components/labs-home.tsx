@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import {BrandLogo} from '@/components/brand-logo';
 import {LivingBackground} from '@/components/living-background';
-import {useState} from 'react';
+import {useState, type ReactNode} from 'react';
 import {useIgnidiMotion} from '@/components/use-ignidi-motion';
 import {Flame,Globe,Workflow,Camera as Instagram,MessageCircle,Phone,Plus,Menu,X} from 'lucide-react';
 import {websiteShowcases} from '@/lib/website-showcases';
@@ -14,7 +14,7 @@ const ig='https://www.instagram.com/ignidi.labs/';
 const whatsapp='https://wa.me/6282113401340';
 const phone='tel:+6282113401340';
 const services=[{icon:Globe,name:'Web Building',word:'Bangun.',text:'Rumah digital yang memperkenalkan bisnismu dengan tepat. Rapi, responsif, dan mudah dijelajahi.',tags:['Landing page','Company profile','Katalog produk']},{icon:Workflow,name:'Otomasi',word:'Hubungkan.',text:'Bereskan pekerjaan berulang. Sambungkan formulir, pencatatan, dan notifikasi dalam satu alur kerja.',tags:['Alur operasional','Integrasi tools','Rekap otomatis']},{icon:Instagram,name:'Manajemen Sosial Media',word:'Hidupkan.',text:'Bikin brand kamu hadir dengan konsisten. Dari arah konten sampai visual dan kalender publikasi.',tags:['Strategi konten','Desain feed','Content planning']}];
-export function LabsHome(){
+export function LabsHome({caseStudies}:{caseStudies:ReactNode}){
  const[menu,setMenu]=useState(false),[filter,setFilter]=useState('Semua'),[post,setPost]=useState(0);
  const motionRoot=useIgnidiMotion(filter);
  const posts=['Kenalan dengan rasa yang bikin pulang.','Di balik sepiring nasi, ada cerita.','Makan siang kamu, sudah direncanakan?'];
@@ -47,6 +47,7 @@ export function LabsHome(){
  {(filter==='Semua'||filter==='Sosial Media')&&<SocialAccountCards />}
  {(filter==='Semua'||filter==='Sosial Media')&&<article className="project-card"><div className="social-preview"><div className="social-post"><span className="mono">RASA NUSANTARA / CONTENT STUDY</span><h3>{posts[post]}</h3><span className="social-spark">✳</span><span className="social-bottom">rasa yang dekat. cerita yang hangat.</span></div><div className="post-controls">{['Awareness','Storytelling','Promosi'].map((t,i)=><button key={t} aria-pressed={post===i} className={post===i?'active':''} onClick={()=>setPost(i)}>{t}</button>)}</div></div><div className="project-caption"><div><p className="mono">SOSIAL MEDIA · SAMPLE CONTENT</p><h3>Satu brand, banyak cerita.</h3></div><Instagram size={22}/></div><details className="content-plan"><summary>Lihat contoh kalender konten</summary><p>Senin · Perkenalan brand<br/>Rabu · Cerita resep keluarga<br/>Jumat · Promosi menu makan siang</p><p>Konsep feed dan perencanaan, belum dipublikasikan.</p></details></article>}
  </div></div></section>
+ {caseStudies}
  <SocialServices />
  <section id="proses" className="section shell"><div className="section-heading"><div><p className="eyebrow">DARI OBROLAN KE EKSEKUSI</p><h2>Proses jelas.<br/><em>Jalan bareng.</em></h2></div><p>Kamu paling tahu bisnismu. Kami bantu menerjemahkannya ke solusi digital yang masuk akal.</p></div><div className="process-grid">{[['Kenalan dulu','Ceritakan bisnis, tantangan, dan tujuan yang ingin kamu capai.'],['Rancang arahnya','Sepakati lingkup, konsep, jadwal, dan estimasi sebelum mulai.'],['Bangun & rapikan','Kami kerjakan, kamu beri masukan. Kita tes sebelum digunakan.'],['Siap dinyalakan','Serah terima dan panduan untuk langkah berikutnya.']].map(([t,d])=><div key={t}><Plus className="process-mark" size={22}/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
  <section className="section shell faq-section"><p className="eyebrow">SEBELUM MULAI</p><h2>Masih penasaran?</h2>{[['Bisa mulai dari satu layanan saja?','Bisa. Mulai dari website, otomasi, atau sosial media sesuai prioritas bisnismu.'],['Berapa biaya dan lama pengerjaannya?','Tergantung lingkup dan kebutuhan. Ceritakan idemu lewat WhatsApp atau Instagram, lalu kita susun estimasi dan jadwal yang sesuai.'],['Bagaimana cara mencoba showcase?','Kartu website dan contoh akun sosial media membuka tautan masing-masing di tab baru. Visual kartu adalah ilustrasi, bukan screenshot atau statistik akun. Demo otomasi dan contoh konten menggunakan data dummy, tanpa mengirim data atau memublikasikan konten.']].map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</section>
