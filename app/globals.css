@@ -991,6 +991,9 @@ h2{font-size:38px;
 .background-motion-toggle { position: fixed; z-index: 45; right: 18px; bottom: 18px; display: flex; gap: 7px; align-items: center; color: #d6c2ab; background: #171a15e8; border: 1px solid #785137; border-radius: 30px; padding: 9px 12px; font-family: var(--font-mono); font-size: 10px; backdrop-filter: blur(8px); }
 .background-motion-toggle:hover { color: var(--color-ember); border-color: var(--color-ember); }
 .labs-footer { padding-bottom: 70px; }
+.hero-ai-note { margin-top: 18px; max-width: 470px; padding-left: 16px; border-left: 2px solid var(--color-ember); color: var(--color-paper); font-size: 14px; line-height: 1.8; }
+.ai-workflow-note { margin-top: 28px; max-width: 850px; color: var(--color-slate); font-size: 14px; line-height: 1.9; }
+.ai-workflow-note strong { display: block; color: var(--color-paper); font-weight: 500; margin-bottom: 7px; }
 @media (max-width: 760px) {
  .background-grid { background-size: 48px 48px; opacity: .55; }
  .background-circuits { width: 180%; left: -40%; opacity: .65; }

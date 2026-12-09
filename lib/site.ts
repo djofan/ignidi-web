@@ -1,8 +1,9 @@
 export const siteUrl = 'https://ignidi.com';
+export const siteDescription = 'Studio digital di Bekasi yang memakai AI untuk membantu mempercepat website, otomasi, dan konten bisnis, dengan tinjauan akhir tim Ignidi.';
 
 export const socialMetadata = {
   title: 'Ignidi Labs — Nyalakan ide. Gerakkan bisnismu.',
-  description: 'Website, otomasi, dan sosial media dalam satu studio digital.',
+  description: siteDescription,
   siteName: 'Ignidi Labs',
   locale: 'id_ID',
   type: 'website' as const,
